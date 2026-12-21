@@ -3,8 +3,12 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      colors: {
+        ink: "#050505",
+      },
       fontFamily: {
-        sans: ["Poppins", "sans-serif"], // Configurar Poppins como fuente sans por defecto
+        sans: ["Montserrat", "sans-serif"],
+        serif: ["Cormorant Garamond", "serif"],
       },
     },
   },
