@@ -1,50 +1,63 @@
-# React + TypeScript + Vite
+# Daylani Fallas · Landing de fotografía
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page para una fotógrafa editorial: portada, portafolio filtrable por categoría, páginas de detalle por serie, sección "sobre mí" y llamada a contacto.
 
-Currently, two official plugins are available:
+Proyecto desarrollado originalmente para el curso **Programación III** y rediseñado después como pieza de portafolio frontend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- **React 18** + **TypeScript**
+- **Vite** (build y dev server con SWC)
+- **Tailwind CSS** con tema propio (colores y tipografías como tokens)
+- **React Router 7** (rutas dinámicas por categoría y página 404)
+- **ESLint** con reglas de React Hooks
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Funcionalidades
 
-- Configure the top-level `parserOptions` property like this:
+- Diseño responsive, mobile first, con menú móvil accesible (`aria-expanded`, `aria-controls`).
+- Portafolio con filtros por categoría (`aria-pressed` en cada filtro).
+- Rutas dinámicas `/galeria/:categorySlug` generadas desde datos tipados.
+- Página 404 reutilizable para rutas y categorías inexistentes.
+- Imágenes con carga diferida (`loading="lazy"`).
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Estructura
+
+```
+src/
+├── components/
+│   ├── layout/      # Header, Footer y PageLayout compartido
+│   └── ui/          # Piezas reutilizables: ButtonLink, Eyebrow, Logo
+├── data/            # Contenido tipado: galería, navegación, datos del sitio
+├── pages/           # Una vista por ruta
+├── sections/        # Bloques de la página de inicio
+├── index.css        # Estilos base de Tailwind
+└── routes.tsx       # Definición de rutas
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+El contenido vive en `src/data`, separado de la presentación: agregar una categoría al portafolio solo requiere añadir un objeto a `galleryData.ts`.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Paleta y tipografía
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+| Token   | Color     | Uso                      |
+| ------- | --------- | ------------------------ |
+| `paper` | `#F5F0E8` | Fondo principal          |
+| `sand`  | `#EAE2D5` | Fondos secundarios       |
+| `ink`   | `#1F1B16` | Texto y botones          |
+| `clay`  | `#B4532A` | Acento                   |
+
+Tipografías: **Cormorant Garamond** (títulos) e **Inter** (texto).
+
+## Cómo ejecutarlo
+
+Requiere Node 18+ y pnpm.
+
+```bash
+pnpm install
+pnpm dev      # servidor de desarrollo
+pnpm build    # build de producción en dist/
+pnpm lint     # análisis estático
 ```
+
+## Créditos
+
+Fotografías de [Unsplash](https://unsplash.com).
