@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { galleryItems } from "../data/galleryData";
 
 // Alterna anchos para un mosaico asimétrico: 7/5 en la primera fila, 5/7 en la segunda
-const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
+const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 const Portfolio = () => (
   <section id="portafolio" className="mx-auto max-w-7xl px-6 py-24 md:px-10">
@@ -13,12 +13,12 @@ const Portfolio = () => (
       una misma mirada.
     </h2>
 
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
       {galleryItems.map(({ slug, label, cover, gallery }, index) => (
         <Link
           key={slug}
           to={`/galeria/${slug}`}
-          className={`group relative block aspect-[4/5] overflow-hidden md:aspect-auto md:h-[520px] ${spans[index % spans.length]}`}
+          className={`group relative block aspect-[4/5] overflow-hidden lg:aspect-auto lg:h-[520px] ${spans[index % spans.length]}`}
         >
           <img
             src={cover.src}
@@ -34,7 +34,7 @@ const Portfolio = () => (
                 {gallery.length} fotografías
               </p>
             </div>
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/70 transition-transform group-hover:translate-x-1">
+            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/70 transition-transform group-hover:translate-x-1 sm:hidden lg:inline">
               Ver serie →
             </span>
           </div>
