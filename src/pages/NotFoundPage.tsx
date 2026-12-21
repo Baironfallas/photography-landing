@@ -1,5 +1,5 @@
+import { Link } from "react-router";
 import PageLayout from "../components/layout/PageLayout";
-import ButtonLink from "../components/ui/ButtonLink";
 
 type NotFoundPageProps = {
   title?: string;
@@ -7,16 +7,16 @@ type NotFoundPageProps = {
 };
 
 const NotFoundPage = ({
-  title = "Página no encontrada",
-  message = "La página que buscas no existe o fue movida.",
+  title = "Esta página no existe",
+  message = "Puede que el enlace esté mal escrito o que la página se haya movido.",
 }: NotFoundPageProps) => (
   <PageLayout>
-    <div className="mx-auto flex min-h-[70vh] max-w-5xl flex-col items-center justify-center px-6 pt-24 text-center">
-      <h1 className="font-serif text-[44px] font-light">{title}</h1>
-      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/60">{message}</p>
-      <ButtonLink to="/" className="mt-8">
+    <div className="mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-6 pt-24 md:px-10">
+      <h1 className="font-wide text-[40px] font-bold leading-none md:text-[56px]">{title}</h1>
+      <p className="mt-6 max-w-md text-[18px] text-paper/70">{message}</p>
+      <Link to="/" className="mt-8 self-start underline decoration-gold decoration-2 underline-offset-8">
         Volver al inicio
-      </ButtonLink>
+      </Link>
     </div>
   </PageLayout>
 );

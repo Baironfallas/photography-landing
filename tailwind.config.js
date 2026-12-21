@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#F5F0E8",
-        sand: "#EAE2D5",
-        ink: "#1F1B16",
-        clay: "#B4532A",
+        ink: "#050505",
+        film: "#161513",
+        paper: "#FFFFFF",
+        gold: "#F5D08B",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        serif: ["Cormorant Garamond", "serif"],
+        sans: ["Archivo", "sans-serif"],
+        hand: ["Caveat", "cursive"],
       },
     },
   },

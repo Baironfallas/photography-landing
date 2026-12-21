@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Caveat:wght@500;600&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,10 +9,73 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-ink font-sans text-paper antialiased;
   }
 
-  ::selection {
-    @apply bg-clay text-paper;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-gold;
+  }
+}
+
+@layer components {
+  .font-wide {
+    font-stretch: 125%;
+  }
+
+  /* Tira de película: perforaciones arriba y abajo */
+  .film-strip {
+    @apply relative bg-film py-8;
+  }
+  .film-strip::before,
+  .film-strip::after {
+    content: "";
+    @apply absolute inset-x-0 h-2.5;
+    background-image: repeating-linear-gradient(90deg, theme("colors.ink") 0 14px, transparent 14px 30px);
+  }
+  .film-strip::before {
+    @apply top-3;
+  }
+  .film-strip::after {
+    @apply bottom-3;
+  }
+
+  /* Círculo de lápiz graso: se dibuja al cargar o al pasar el cursor */
+  /* Oculto con opacidad: el extremo redondeado se vería como un punto aunque el trazo mida 0 */
+  .grease-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .grease-load .grease-path {
+    animation: grease-draw 0.9s ease-out 0.6s forwards;
+  }
+  .grease-hover .grease-path {
+    transition: stroke-dashoffset 0.5s ease-out;
+  }
+  .group:hover .grease-hover .grease-path,
+  .group:focus-visible .grease-hover .grease-path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  @keyframes grease-draw {
+    from {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grease-load .grease-path {
+      animation: none;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    .grease-hover .grease-path {
+      transition: none;
+    }
   }
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { navLinks } from "../../data/site";
-import ButtonLink from "../ui/ButtonLink";
 import Logo from "../ui/Logo";
 
 const Header = () => {
@@ -20,17 +19,17 @@ const Header = () => {
     <header
       className={[
         "fixed top-0 z-50 w-full transition-colors duration-300",
-        scrolled || mobileOpen ? "border-b border-ink/10 bg-paper/90 backdrop-blur-md" : "bg-transparent",
+        scrolled || mobileOpen ? "border-b border-paper/10 bg-ink/90 backdrop-blur-md" : "bg-transparent",
       ].join(" ")}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
-        <Logo className="text-[20px]" />
+        <Logo className="text-[15px]" />
 
         <nav className="hidden md:block" aria-label="Principal">
-          <ul className="flex items-center gap-8 text-[13px] font-medium text-ink/60">
+          <ul className="flex items-center gap-8 text-[14px] text-paper/60">
             {navLinks.map(({ label, href }) => (
               <li key={label}>
-                <a href={href} className="transition-colors hover:text-clay">
+                <a href={href} className="transition-colors hover:text-paper">
                   {label}
                 </a>
               </li>
@@ -38,27 +37,20 @@ const Header = () => {
           </ul>
         </nav>
 
-        <ButtonLink href="/#contacto" className="hidden !px-5 !py-2.5 !text-[13px] md:inline-flex">
-          Reservar sesión
-        </ButtonLink>
-
         <button
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
-          className="relative h-9 w-9 md:hidden"
-          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          className="text-[14px] md:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
         >
-          <span className={`absolute left-1/2 top-[14px] h-[2px] w-5 -translate-x-1/2 bg-ink transition-transform ${mobileOpen ? "translate-y-[8px] rotate-45" : ""}`} />
-          <span className={`absolute left-1/2 top-[22px] h-[2px] w-5 -translate-x-1/2 bg-ink transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-          <span className={`absolute left-1/2 top-[30px] h-[2px] w-5 -translate-x-1/2 bg-ink transition-transform ${mobileOpen ? "-translate-y-[8px] -rotate-45" : ""}`} />
+          {mobileOpen ? "Cerrar" : "Menú"}
         </button>
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-nav" className="border-t border-ink/10 px-6 py-6 md:hidden" aria-label="Móvil">
-          <ul className="flex flex-col gap-5 font-serif text-[24px] text-ink">
+        <nav id="mobile-nav" className="border-t border-paper/10 px-6 py-8 md:hidden" aria-label="Móvil">
+          <ul className="flex flex-col gap-5 font-wide text-[28px] font-bold">
             {navLinks.map(({ label, href }) => (
               <li key={label}>
                 <a href={href} onClick={closeMenu}>
@@ -67,9 +59,6 @@ const Header = () => {
               </li>
             ))}
           </ul>
-          <ButtonLink href="/#contacto" onClick={closeMenu} className="mt-6 w-full">
-            Reservar sesión
-          </ButtonLink>
         </nav>
       )}
     </header>

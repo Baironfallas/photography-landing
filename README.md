@@ -26,7 +26,7 @@ Proyecto desarrollado originalmente para el curso **Programación III** y redise
 src/
 ├── components/
 │   ├── layout/      # Header, Footer y PageLayout compartido
-│   └── ui/          # Piezas reutilizables: ButtonLink, Eyebrow, Logo
+│   └── ui/          # Piezas reutilizables: Frame, GreaseCircle, Logo
 ├── data/            # Contenido tipado: galería, navegación, datos del sitio
 ├── pages/           # Una vista por ruta
 ├── sections/        # Bloques de la página de inicio
@@ -36,16 +36,18 @@ src/
 
 El contenido vive en `src/data`, separado de la presentación: agregar una categoría al portafolio solo requiere añadir un objeto a `galleryData.ts`.
 
-## Paleta y tipografía
+## Diseño
 
-| Token   | Color     | Uso                      |
-| ------- | --------- | ------------------------ |
-| `paper` | `#F5F0E8` | Fondo principal          |
-| `sand`  | `#EAE2D5` | Fondos secundarios       |
-| `ink`   | `#1F1B16` | Texto y botones          |
-| `clay`  | `#B4532A` | Acento                   |
+La interfaz se inspira en la hoja de contactos de un fotógrafo: las fotos se presentan como fotogramas de película, con perforaciones y numeración en el borde, y las elegidas se marcan con un círculo de lápiz graso que se dibuja con SVG (`stroke-dashoffset`). La animación respeta `prefers-reduced-motion`.
 
-Tipografías: **Cormorant Garamond** (títulos) e **Inter** (texto).
+| Token   | Color     | Uso                                   |
+| ------- | --------- | ------------------------------------- |
+| `ink`   | `#050505` | Fondo                                 |
+| `film`  | `#161513` | Base de la película                   |
+| `paper` | `#FFFFFF` | Texto                                 |
+| `gold`  | `#F5D08B` | Lápiz graso y numeración de fotogramas |
+
+Tipografías: **Archivo**, usando su eje de ancho variable (expandida en títulos), y **Caveat** para las anotaciones a mano.
 
 ## Cómo ejecutarlo
 
