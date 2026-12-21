@@ -5,13 +5,10 @@ export default {
     extend: {
       colors: {
         ink: "#050505",
-        film: "#161513",
-        paper: "#FFFFFF",
-        gold: "#F5D08B",
       },
       fontFamily: {
-        sans: ["Archivo", "sans-serif"],
-        hand: ["Caveat", "cursive"],
+        sans: ["Montserrat", "sans-serif"],
+        serif: ["Cormorant Garamond", "serif"],
       },
     },
   },

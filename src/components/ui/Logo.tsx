@@ -5,7 +5,7 @@ type LogoProps = {
 };
 
 const Logo = ({ className = "" }: LogoProps) => (
-  <a href="/#inicio" className={`select-none font-wide font-bold leading-none ${className}`}>
+  <a href="/#inicio" className={`select-none font-serif uppercase leading-tight tracking-[0.22em] ${className}`}>
     {site.name}
   </a>
 );

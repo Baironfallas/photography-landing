@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import Frame from "../components/ui/Frame";
 import { galleryItems } from "../data/galleryData";
 
-const ALL = "Todo";
+const ALL = "Todos";
 const filters = [ALL, ...new Set(galleryItems.map((item) => item.label))];
 
 const Portfolio = () => {
@@ -14,35 +13,40 @@ const Portfolio = () => {
 
   return (
     <section id="portafolio" className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-wide text-[40px] font-bold leading-none md:text-[56px]">Portafolio</h2>
+      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/40">Portafolio</p>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]" role="group" aria-label="Filtrar por categoría">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              onClick={() => setActiveFilter(filter)}
-              aria-pressed={activeFilter === filter}
-              className={
-                activeFilter === filter
-                  ? "text-paper underline decoration-gold decoration-2 underline-offset-8"
-                  : "text-paper/45 transition-colors hover:text-paper"
-              }
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
+      <div
+        className="mb-10 flex flex-wrap gap-6 border-b border-white/10 pb-4 text-[12px] uppercase tracking-[0.2em]"
+        role="group"
+        aria-label="Filtrar por categoría"
+      >
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            onClick={() => setActiveFilter(filter)}
+            aria-pressed={activeFilter === filter}
+            className={[
+              "pb-1 transition-colors",
+              activeFilter === filter ? "border-b border-white text-white" : "text-white/40 hover:text-white/70",
+            ].join(" ")}
+          >
+            {filter}
+          </button>
+        ))}
       </div>
 
-      <p className="mt-4 font-hand text-[22px] text-gold">Elige una foto para ver la serie completa</p>
-
-      <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 bg-film p-5 md:grid-cols-4 md:p-8">
-        {visibleItems.map(({ slug, label, src, alt }, index) => (
-          <Link key={slug} to={`/galeria/${slug}`} className="group block">
-            <Frame src={src} alt={alt} number={index + 1} circle="hover" />
-            <span className="mt-2 block text-[14px] text-paper/80">{label}</span>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {visibleItems.map(({ slug, label, src, alt }) => (
+          <Link key={slug} to={`/galeria/${slug}`} className="group relative block aspect-[3/4] overflow-hidden">
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className="h-full w-full object-cover grayscale-[20%] transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 text-[12px] uppercase tracking-[0.15em]">{label}</span>
           </Link>
         ))}
       </div>

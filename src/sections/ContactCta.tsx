@@ -1,17 +1,30 @@
 import { site } from "../data/site";
 
+const ctaBg =
+  "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80";
+
 const ContactCta = () => (
-  <section id="contacto" className="mx-auto max-w-7xl px-6 py-32 md:px-10">
-    <h2 className="font-wide text-[40px] font-bold leading-none md:text-[56px]">Contacto</h2>
-    <p className="mt-6 max-w-md text-[18px] text-paper/70">
-      Cuéntame qué quieres fotografiar y para cuándo.
-    </p>
-    <a
-      href={`mailto:${site.email}`}
-      className="mt-10 inline-block break-all font-wide text-[clamp(1.5rem,5vw,4rem)] font-bold underline decoration-paper/20 decoration-2 underline-offset-[0.2em] transition-colors hover:decoration-gold"
-    >
-      {site.email}
-    </a>
+  <section
+    id="contacto"
+    className="relative flex h-[50vh] min-h-[360px] items-center justify-center overflow-hidden text-center"
+  >
+    <img
+      src={ctaBg}
+      alt="Furgoneta en camino desértico"
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover brightness-[0.35] grayscale"
+    />
+    <div className="relative z-[1] px-6">
+      <h2 className="font-serif text-[32px] font-light uppercase tracking-[0.05em] md:text-[46px]">
+        Hagamos algo extraordinario
+      </h2>
+      <a
+        href={`mailto:${site.email}`}
+        className="mt-8 inline-flex items-center border border-white/40 px-7 py-3 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-white hover:text-black"
+      >
+        Escríbeme
+      </a>
+    </div>
   </section>
 );
 

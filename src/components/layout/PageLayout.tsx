@@ -3,7 +3,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 
 const PageLayout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen bg-ink text-paper">
+  <div className="min-h-screen bg-ink text-white">
     <Header />
     <main>{children}</main>
     <Footer />

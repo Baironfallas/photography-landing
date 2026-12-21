@@ -26,7 +26,7 @@ Proyecto desarrollado originalmente para el curso **Programación III** y redise
 src/
 ├── components/
 │   ├── layout/      # Header, Footer y PageLayout compartido
-│   └── ui/          # Piezas reutilizables: Frame, GreaseCircle, Logo
+│   └── ui/          # Piezas reutilizables (Logo)
 ├── data/            # Contenido tipado: galería, navegación, datos del sitio
 ├── pages/           # Una vista por ruta
 ├── sections/        # Bloques de la página de inicio
@@ -38,16 +38,11 @@ El contenido vive en `src/data`, separado de la presentación: agregar una categ
 
 ## Diseño
 
-La interfaz se inspira en la hoja de contactos de un fotógrafo: las fotos se presentan como fotogramas de película, con perforaciones y numeración en el borde, y las elegidas se marcan con un círculo de lápiz graso que se dibuja con SVG (`stroke-dashoffset`). La animación respeta `prefers-reduced-motion`.
+Estética editorial oscura y monocromática para que las fotografías sean las protagonistas.
 
-| Token   | Color     | Uso                                   |
-| ------- | --------- | ------------------------------------- |
-| `ink`   | `#050505` | Fondo                                 |
-| `film`  | `#161513` | Base de la película                   |
-| `paper` | `#FFFFFF` | Texto                                 |
-| `gold`  | `#F5D08B` | Lápiz graso y numeración de fotogramas |
-
-Tipografías: **Archivo**, usando su eje de ancho variable (expandida en títulos), y **Caveat** para las anotaciones a mano.
+- Fondo `#050505` con texto blanco en distintas opacidades.
+- **Cormorant Garamond** para títulos y **Montserrat** para el texto.
+- Imágenes en escala de grises que recuperan el color al pasar el cursor.
 
 ## Cómo ejecutarlo
 
