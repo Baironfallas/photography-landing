@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { navLinks } from "../../data/site";
 import Logo from "../ui/Logo";
 
+// "Contacto" ya tiene su propio botón a la derecha
+const primaryLinks = navLinks.filter(({ href }) => href !== "/#contacto");
+
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +30,7 @@ const Header = () => {
 
         <nav className="hidden md:block" aria-label="Principal">
           <ul className="flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.2em] text-white/70">
-            {navLinks.map(({ label, href }) => (
+            {primaryLinks.map(({ label, href }) => (
               <li key={label}>
                 <a href={href} className="transition-colors hover:text-white">
                   {label}
@@ -61,7 +64,7 @@ const Header = () => {
       {mobileOpen && (
         <nav id="mobile-nav" className="border-t border-white/10 bg-ink px-6 py-6 md:hidden" aria-label="Móvil">
           <ul className="flex flex-col gap-5 text-[15px] text-white/80">
-            {navLinks.map(({ label, href }) => (
+            {primaryLinks.map(({ label, href }) => (
               <li key={label}>
                 <a href={href} onClick={closeMenu}>
                   {label}

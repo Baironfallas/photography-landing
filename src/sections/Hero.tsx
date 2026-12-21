@@ -1,12 +1,13 @@
-const heroImg =
-  "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=80";
+import { unsplash } from "../data/galleryData";
+
+const heroImg = unsplash("photo-1680624528924-7ee5542e4f4d", 2000);
 
 const Hero = () => (
   <section id="inicio" className="relative flex h-screen min-h-[640px] items-end overflow-hidden">
     <img
       src={heroImg}
-      alt="Retrato con el cabello al viento"
-      className="absolute inset-0 h-full w-full object-cover brightness-[0.55]"
+      alt="Novia con vestido blanco sobre fondo negro"
+      className="absolute inset-0 h-full w-full object-cover object-[42%_center] brightness-[0.8]"
     />
     <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/30" />
 

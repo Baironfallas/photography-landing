@@ -5,119 +5,74 @@ export type GalleryImage = {
 
 export type GalleryItem = {
   slug: string;
-  src: string;
-  alt: string;
   label: string;
   description: string;
+  cover: GalleryImage;
   gallery: GalleryImage[];
 };
 
+/** URL de una foto de Unsplash con el ancho indicado; sin `height` conserva la proporción original. */
+export const unsplash = (id: string, width = 1200, height?: number) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}${height ? `&h=${height}` : ""}&q=80`;
+
+const photo = (id: string, alt: string): GalleryImage => ({ src: unsplash(id), alt });
+
 export const galleryItems: GalleryItem[] = [
   {
-    slug: "retrato-1",
-    src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
-    alt: "Retrato de mujer con sombrero frente al mar",
+    slug: "retrato",
     label: "Retrato",
-    description: "Rostros y miradas que cuentan una historia propia.",
+    description: "Rostros y miradas que cuentan una historia propia, con luz suave y fondos oscuros.",
+    cover: photo("photo-1762291629616-3e2c044c79a0", "Mujer de cabello oscuro mirando a la cámara"),
     gallery: [
-      { src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1400&q=80", alt: "Retrato con sombrero junto al mar" },
-      { src: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1400&q=80", alt: "Retrato natural en exteriores" },
-      { src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1400&q=80", alt: "Retrato con luz cálida de atardecer" },
-      { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80", alt: "Retrato en blanco y negro" },
+      photo("photo-1762291629616-3e2c044c79a0", "Mujer de cabello oscuro mirando a la cámara"),
+      photo("photo-1517462964-21fdcec3f25b", "Mujer con abrigo de cuello de borrego sobre fondo oscuro"),
+      photo("photo-1681404141874-633aa2de7c76", "Hombre de cabello rizado mirando hacia abajo con luz cálida"),
+      photo("photo-1759354192456-71975b190c51", "Mujer de cabello rizado en penumbra"),
+      photo("photo-1587397845856-e6cf49176c70", "Retrato en blanco y negro de hombre con la cabeza rapada"),
+      photo("photo-1504275490777-45f30792f13f", "Primer plano en blanco y negro de una mujer"),
     ],
   },
   {
-    slug: "retrato-2",
-    src: "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=1200&q=80",
-    alt: "Retrato de perfil con luz suave",
-    label: "Retrato",
-    description: "Claroscuro y expresión en primer plano.",
-    gallery: [
-      { src: "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=1400&q=80", alt: "Retrato de perfil con luz suave" },
-      { src: "https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=1400&q=80", alt: "Retrato espontáneo al aire libre" },
-      { src: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1400&q=80", alt: "Retrato editorial en estudio" },
-      { src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=80", alt: "Retrato de mujer con mirada intensa" },
-    ],
-  },
-  {
-    slug: "viajes-1",
-    src: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80",
-    alt: "Pueblo costero visto desde lo alto",
+    slug: "viajes",
     label: "Viajes",
-    description: "Lugares y caminos recorridos con la cámara en mano.",
+    description: "Caminos, pueblos y paisajes vistos con calma, como páginas de un diario de viaje.",
+    cover: photo("photo-1580790223133-68b6c9a24946", "Meseta del desierto vista desde la ventana de un auto"),
     gallery: [
-      { src: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80", alt: "Vista aérea de pueblo costero" },
-      { src: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80", alt: "Camino de montaña al atardecer" },
-      { src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80", alt: "Furgoneta en carretera desértica" },
-      { src: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=80", alt: "Costa rocosa al amanecer" },
+      photo("photo-1580790223133-68b6c9a24946", "Meseta del desierto vista desde la ventana de un auto"),
+      photo("photo-1662541649295-f000c40927a8", "Callejuela con ropa tendida en un pueblo"),
+      photo("photo-1783828704146-303e99169d50", "Atardecer al final de un túnel bajo un puente"),
+      photo("photo-1776253904131-4ce5fb8bb8e6", "Autorretrato con cámara en el espejo de un auto"),
+      photo("photo-1765151615468-e30ca38b1517", "Árbol a contraluz en un fotograma de película"),
+      photo("photo-1622841230207-ad38aebbaa0e", "Tienda de campaña en una colina con niebla"),
     ],
   },
   {
-    slug: "viajes-2",
-    src: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-    alt: "Figura solitaria caminando en el desierto",
-    label: "Viajes",
-    description: "Escenarios vastos, un mundo, muchas perspectivas.",
-    gallery: [
-      { src: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1400&q=80", alt: "Figura solitaria en el desierto" },
-      { src: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1400&q=80", alt: "Vista panorámica de valle" },
-      { src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80", alt: "Callejón de pueblo mediterráneo" },
-      { src: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80", alt: "Sendero de montaña al atardecer" },
-    ],
-  },
-  {
-    slug: "bodas-1",
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-    alt: "Pareja de recién casados abrazándose",
+    slug: "bodas",
     label: "Bodas",
-    description: "Instantes íntimos de una de las historias más bonitas.",
+    description: "Instantes íntimos de uno de los días más importantes, contados sin poses forzadas.",
+    cover: photo("photo-1539357521934-197bc014f047", "Novia entre arcos de piedra en penumbra"),
     gallery: [
-      { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80", alt: "Pareja abrazada el día de su boda" },
-      { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=80", alt: "Novios caminando de la mano" },
-      { src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80", alt: "Detalle de manos con anillos" },
-      { src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1400&q=80", alt: "Beso de los novios al atardecer" },
+      photo("photo-1539357521934-197bc014f047", "Novia entre arcos de piedra en penumbra"),
+      photo("photo-1460978812857-470ed1c77af0", "Novios con el velo al viento, en blanco y negro"),
+      photo("photo-1719953146138-e3d54f36a25c", "Novia con velo mirando por encima del hombro"),
+      photo("photo-1639330693395-0944b5bef0c7", "Primer baile de los novios en el salón"),
+      photo("photo-1637014387463-a446e89abb68", "Pareja abrazada a contraluz al atardecer"),
     ],
   },
   {
-    slug: "bodas-2",
-    src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
-    alt: "Pareja bailando en la recepción",
-    label: "Bodas",
-    description: "Momentos de celebración en blanco y negro.",
-    gallery: [
-      { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80", alt: "Pareja bailando en la recepción" },
-      { src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80", alt: "Retrato de la pareja de novios" },
-      { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=80", alt: "Novios caminando de la mano" },
-      { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80", alt: "Pareja abrazada el día de su boda" },
-    ],
-  },
-  {
-    slug: "editorial-1",
-    src: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1200&q=80",
-    alt: "Retrato editorial en claroscuro",
+    slug: "editorial",
     label: "Editorial",
-    description: "Composiciones de alto contraste y actitud.",
+    description: "Moda y producciones de autor con una dirección de arte marcada.",
+    cover: photo("photo-1580478491436-fd6a937acc9e", "Modelo con chaqueta roja y guantes de cuero"),
     gallery: [
-      { src: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1400&q=80", alt: "Retrato editorial en claroscuro" },
-      { src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=80", alt: "Retrato de mujer con mirada intensa" },
-      { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80", alt: "Retrato en blanco y negro" },
-      { src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1400&q=80", alt: "Retrato con sombrero junto al mar" },
-    ],
-  },
-  {
-    slug: "editorial-2",
-    src: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80",
-    alt: "Silueta solitaria en paisaje árido",
-    label: "Editorial",
-    description: "Un mundo, muchas perspectivas.",
-    gallery: [
-      { src: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1400&q=80", alt: "Silueta solitaria en paisaje árido" },
-      { src: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=80", alt: "Costa rocosa al amanecer" },
-      { src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80", alt: "Callejón de pueblo mediterráneo" },
-      { src: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80", alt: "Vista aérea de pueblo costero" },
+      photo("photo-1580478491436-fd6a937acc9e", "Modelo con chaqueta roja y guantes de cuero"),
+      photo("photo-1574015974293-817f0ebebb74", "Modelo con el cabello al viento en blanco y negro"),
+      photo("photo-1779912217721-a3cc453ae9d6", "Modelo de cabello rubio corto con vestido negro"),
+      photo("photo-1731589803020-998441ed4e3a", "Modelo con abrigo verde y gafas de sol"),
+      photo("photo-1661264265497-e606f942ca23", "Modelo con vestido negro montando a caballo"),
+      photo("photo-1772757844633-0f1e20b8a199", "Modelo con traje negro frente a una pared roja"),
     ],
   },
 ];
 
-export const getGalleryBySlug = (slug: string) =>
-  galleryItems.find((item) => item.slug === slug);
+export const getGalleryBySlug = (slug: string) => galleryItems.find((item) => item.slug === slug);

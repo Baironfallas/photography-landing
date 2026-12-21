@@ -21,71 +21,56 @@ const GalleryCategoryPage = () => {
     );
   }
 
+  const { label, description, cover, gallery } = currentCategory;
+  const photos = gallery.filter((photo) => photo.src !== cover.src);
   const otherCategories = galleryItems.filter((item) => item.slug !== currentCategory.slug);
 
   return (
     <PageLayout>
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 md:px-10">
-        <a
-          href="/#portafolio"
-          className="mb-10 inline-flex items-center text-[12px] uppercase tracking-[0.2em] text-white/50 hover:text-white"
-        >
-          ← Volver a portafolio
-        </a>
+      <section className="relative flex h-[70vh] min-h-[480px] items-end overflow-hidden">
+        <img src={cover.src} alt={cover.alt} className="absolute inset-0 h-full w-full object-cover object-[center_20%] brightness-[0.6]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/40" />
 
-        <section className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
-          <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/40">Portafolio</p>
-            <h1 className="font-serif text-[38px] font-light uppercase leading-tight md:text-[48px]">
-              Serie {currentCategory.label}
-            </h1>
-            <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-white/55">
-              {currentCategory.description} Una colección curada con tomas de
-              esta categoría, coherente con la mirada del estudio.
-            </p>
-          </div>
+        <div className="relative z-[1] mx-auto w-full max-w-7xl px-6 pb-14 md:px-10">
+          <a
+            href="/#portafolio"
+            className="text-[12px] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
+          >
+            ← Volver a portafolio
+          </a>
+          <h1 className="mt-6 font-serif text-[52px] font-light uppercase leading-none md:text-[80px]">{label}</h1>
+          <p className="mt-5 max-w-md text-[14px] leading-relaxed text-white/65">{description}</p>
+        </div>
+      </section>
 
-          <img
-            src={currentCategory.src}
-            alt={currentCategory.alt}
-            className="h-[24rem] w-full object-cover grayscale-[15%]"
-          />
-        </section>
-
-        <section className="mt-20">
-          <h2 className="mb-8 font-serif text-[28px] font-light md:text-[34px]">Colección relacionada</h2>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {currentCategory.gallery.map((photo) => (
-              <figure key={photo.src} className="group relative overflow-hidden">
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover grayscale-[15%] transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                </div>
-                <figcaption className="mt-2 text-[12px] text-white/45">{photo.alt}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-16 md:px-10">
+        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          {photos.map((photo) => (
+            <figure key={photo.src} className="group mb-4 break-inside-avoid overflow-hidden">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                className="w-full grayscale-[15%] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+              />
+              <figcaption className="sr-only">{photo.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
 
         <section className="mt-20 border-t border-white/10 pt-10">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-white/40">Otras categorías</h2>
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-white/40">Otras series</h2>
 
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {otherCategories.map((item) => (
-              <Link
-                key={item.slug}
-                to={`/galeria/${item.slug}`}
-                className="group flex items-center justify-between border border-white/10 px-5 py-4 transition-colors hover:border-white/30"
-              >
-                <span className="font-serif text-[22px] font-light">{item.label}</span>
-                <span className="text-[12px] uppercase tracking-[0.2em] text-white/50 transition-transform group-hover:translate-x-1">
-                  Ver serie →
-                </span>
+              <Link key={item.slug} to={`/galeria/${item.slug}`} className="group relative block h-56 overflow-hidden">
+                <img
+                  src={item.cover.src}
+                  alt={item.cover.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover brightness-[0.55] grayscale-[35%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                <span className="absolute bottom-5 left-5 font-serif text-[28px] font-light uppercase">{item.label}</span>
               </Link>
             ))}
           </div>

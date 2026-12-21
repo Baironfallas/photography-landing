@@ -1,7 +1,7 @@
+import { unsplash } from "../data/galleryData";
 import { site } from "../data/site";
 
-const ctaBg =
-  "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80";
+const ctaBg = unsplash("photo-1578305590924-5b3b0bd8e45d", 2000);
 
 const ContactCta = () => (
   <section
@@ -10,9 +10,9 @@ const ContactCta = () => (
   >
     <img
       src={ctaBg}
-      alt="Furgoneta en camino desértico"
+      alt="Camino de tierra entre árboles con niebla"
       loading="lazy"
-      className="absolute inset-0 h-full w-full object-cover brightness-[0.35] grayscale"
+      className="absolute inset-0 h-full w-full object-cover brightness-[0.5] grayscale"
     />
     <div className="relative z-[1] px-6">
       <h2 className="font-serif text-[32px] font-light uppercase tracking-[0.05em] md:text-[46px]">

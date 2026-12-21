@@ -1,14 +1,15 @@
-const aboutImg =
-  "https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&w=1200&q=80";
+import { unsplash } from "../data/galleryData";
+
+const aboutImg = unsplash("photo-1611093793031-46db535bde90", 1000, 1250);
 
 const About = () => (
   <section id="sobre-mi" className="mx-auto max-w-7xl px-6 py-24 md:px-10">
     <div className="grid items-center gap-14 md:grid-cols-2">
       <img
         src={aboutImg}
-        alt="Daylani Fallas con su cámara"
+        alt="Daylani Fallas con su cámara de formato medio"
         loading="lazy"
-        className="h-[440px] w-full object-cover grayscale"
+        className="aspect-[4/5] w-full object-cover grayscale md:max-h-[560px]"
       />
 
       <div>
