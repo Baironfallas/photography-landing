@@ -1,50 +1,66 @@
-# React + TypeScript + Vite
+# Daylani Fallas · Landing de fotografía
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page para una fotógrafa: portada, portafolio organizado en series, una página de detalle por serie, sección "sobre mí" y llamada a contacto.
 
-Currently, two official plugins are available:
+## Sobre el proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Este es un **proyecto académico** desarrollado para el curso **Programación III** en la universidad.
 
-## Expanding the ESLint configuration
+Después de entregarlo se le hizo **únicamente una mejora visual**: nuevas fotografías, mejor composición de las secciones y ajustes de responsive. La idea, el contenido y la estética oscura original se mantienen; el objetivo fue pulir cómo se ve, no convertirlo en otro proyecto.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Stack
 
-- Configure the top-level `parserOptions` property like this:
+- **React 18** + **TypeScript**
+- **Vite** (build y dev server con SWC)
+- **Tailwind CSS** con colores y tipografías definidos como tokens
+- **React Router 7** (rutas dinámicas por serie y página 404)
+- **ESLint** con reglas de React Hooks
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Funcionalidades
+
+- Diseño responsive para móvil, tablet y escritorio.
+- Menú móvil accesible (`aria-expanded`, `aria-controls`).
+- Portafolio en mosaico asimétrico con cuatro series: retrato, viajes, bodas y editorial.
+- Rutas dinámicas `/galeria/:categorySlug` generadas desde datos tipados.
+- Galería tipo masonry que respeta la proporción de cada foto.
+- Página 404 para rutas y series inexistentes.
+- Imágenes con carga diferida (`loading="lazy"`).
+
+## Estructura
+
+```
+src/
+├── components/
+│   ├── layout/      # Header, Footer y PageLayout compartido
+│   └── ui/          # Piezas reutilizables (Logo)
+├── data/            # Contenido tipado: galería, navegación, datos del sitio
+├── pages/           # Una vista por ruta
+├── sections/        # Bloques de la página de inicio
+├── index.css        # Estilos base de Tailwind
+└── routes.tsx       # Definición de rutas
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+El contenido vive en `src/data`, separado de la presentación: agregar una serie al portafolio solo requiere añadir un objeto a `galleryData.ts`.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Diseño
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+Estética editorial oscura para que las fotografías sean las protagonistas.
+
+- Fondo `#050505` con texto blanco en distintas opacidades.
+- **Cormorant Garamond** para títulos y **Montserrat** para el texto.
+- Imágenes ligeramente desaturadas que recuperan el color al pasar el cursor.
+
+## Cómo ejecutarlo
+
+Requiere Node 18+ y pnpm.
+
+```bash
+pnpm install
+pnpm dev      # servidor de desarrollo
+pnpm build    # build de producción en dist/
+pnpm lint     # análisis estático
 ```
+
+## Créditos
+
+Fotografías de [Unsplash](https://unsplash.com), usadas con fines demostrativos.
